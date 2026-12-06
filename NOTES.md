@@ -75,6 +75,28 @@ Diagnostics (from cached runs, no new episodes):
 
 Spend after stage C: $5.63 of $20 (OpenRouter).
 
+## Stage D: final libraries on test_134 (2026-12-06)
+
+Each final library was run once on the 134 valid_unseen tasks (`splits/test_134.json`, sha256 `df34841f…11db`, no overlap with val or train). There were 0 infrastructure failures, and the test cost was $2.21 for 804 episodes. Full tables: `results/stageD/report.md` and `report.csv`. R0/R1 = S0 pruned at random to |S3| = 18 (spec §8.1, seeds 0 and 1).
+
+| method | skills | harmful | test SR | Δ vs vanilla [95% CI] | repaired/regressed | val paired tests |
+|---|---|---|---|---|---|---|
+| vanilla | 0 | 0/6 | 79.9% | — | — | 0 |
+| S0 admit all | 34 | 6/6 | 82.8% | +3.0 [−3.0, +9.0] | 11/7 | 0 |
+| S2 batch test | 16 | 3/6 | 85.1% | +5.2 [−0.7, +11.9] | 13/6 | 4 |
+| S3 batch test + bisection | 18 | 3/6 | 86.6% | +6.7 [+0.7, +13.4] | 14/5 | 36 |
+| R0 random to 18 | 18 | 2/6 | 85.8% | +6.0 [+0.0, +11.9] | 13/5 | 0 |
+| R1 random to 18 | 18 | 3/6 | 83.6% | +3.7 [−2.2, +10.4] | 12/7 | 0 |
+
+Head-to-head (paired): S3 vs S0 +3.7 [−0.7, +8.2] (7 wins / 2 losses, p = 0.18); S3 vs S2 +1.5 [−3.7, +6.7]; S3 vs R0 +0.7 [−3.0, +4.5]; S3 vs R1 +3.0 [−2.2, +8.2].
+Reading: every skill library scored above vanilla, and only S3's CI excludes 0. The differences between methods are 1–4 points (1–5 tasks), and all their CIs include 0. In particular, S3 is not distinguishable from random pruning to the same size (R0), and the 18-skill libraries (S3, R0, R1) average 85.3%, compared with 82.8% for the 34-skill S0. S3 spent 36 val paired tests (1,776 episodes), against 4 for S2 and 0 for S0/R. Each library has a single test run, and run-to-run noise is of the same order (the val A/A flipped 4/48 tasks).
+
+## How to resume (status 2026-12-06)
+
+Done and pushed (branch `layer3-spec`): stages A, B, C, D. Stage D transcripts are compressed in `results/stageD/*/transcripts.tar.gz`.
+Not run: E4 per-skill test and S4 (optional, ~1,632 episodes, ~$5; needs approval), S1 (needs Layer 1), and further noise checks (the user decided not to run them).
+To regenerate the tables: `python -m layer3.report …` (stage C) and `python -m layer3.final_report` (stage D).
+
 ## ALFWorld behaviors observed (environment, not harness; identical across conditions)
 
 - **Nested receptacles can satisfy a goal early.** In `pick_cool_then_place_in_recep-Mug-None-CoffeeMachine-16`, the mug starts both on countertop 2 and in coffeemachine 1. Taking it from the countertop keeps the `inReceptacle(mug, coffeemachine)` fact, so cooling it already satisfies the goal. This was reproduced by exact replay. We use the env's `won` flag as the spec says.

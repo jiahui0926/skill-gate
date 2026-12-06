@@ -1,0 +1,16 @@
+2026-12-06 05:27:07,284 INFO library b46c51f85288f96d (18 skills) repeat 0: running 134 episodes
+2026-12-06 05:28:35,985 INFO spent so far: $6.04 (50 episodes this run)
+2026-12-06 05:29:46,532 INFO spent so far: $6.15 (100 episodes this run)
+# Library run: 18 skills on splits/test_134.json (repeat 0)
+
+Episodes: 134/134 (missing = infrastructure failures: 0).
+Success rate: **0.866**; avg turns 16.1; cost $0.355.
+
+| type | n | success |
+|---|---|---|
+| clean | 31 | 29/31 |
+| cool | 21 | 20/21 |
+| examine | 18 | 11/18 |
+| heat | 23 | 20/23 |
+| pick | 24 | 23/24 |
+| pick_two | 17 | 13/17 |

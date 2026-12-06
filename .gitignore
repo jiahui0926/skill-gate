@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 .pytest_cache/
 results/stageC_*/transcripts/
+results/stageD/*/transcripts/
