@@ -1,0 +1,25 @@
+# Frozen before any skill was evaluated (spec §8.3). Do not edit after stage C starts.
+created_at: "2026-12-06T01:25:12Z"
+scope: >-
+  Layer 2 + Layer 3 run without Layer 1 (ablation agreed with the team: Layer 1 is validated
+  separately). When Layer 1 is added, the dedup block below is filled from E2 in a new file.
+flip_noise_f: 4                      # empty library, val_48, runs 0 vs 1 (results/stageB_aa/aa_summary.md)
+flip_noise_detail: {success_to_fail: 3, fail_to_success: 1, n_tasks: 48, all_in_type: pick_two}
+k: 2                                 # max(1, ceil(f/2))
+rule: "accept iff repaired >= regressed and regressed <= k"
+per_type_guard: null                 # off (the optional --per-type-max-broken guard is not used)
+layer3: "spec screen_batch (fixed L_ref, mid = len//2, combined check, greedy merge fallback)"
+dedup: {encoder: null, view: null, tau: null, policy: keep_old, applied: false}
+primary_metric: "test success rate of the final library"
+agent:
+  model: deepseek/deepseek-v3.2      # OpenRouter snapshot deepseek-v3.2-20251201
+  provider_pin: baidu/fp8
+  temperature: 0.0
+  max_turns: 30
+  max_tokens_per_turn: 200
+  stop: ["\n"]
+  reasoning: off
+  prompt_version: v2
+  action_aliases: "put->move:v1"
+# split files store game paths relative to $ALFWORLD_DATA (same 48 tasks as before the path change)
+val_split: {file: splits/valid_seen_48.json, sha256: da90fb61ad004944c463c448bff3f2b1b024767bc8ea8dd3770e6babf69ab452}

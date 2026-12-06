@@ -29,9 +29,12 @@ If a batch is rejected, Layer 3 (bisection) calls the same `gate.test(library, h
 ## Run
 
 ```bash
-pip install alfworld[full] openai numpy      # alfworld also installs textworld
-alfworld-download                            # sets up ~/.cache/alfworld (or set $ALFWORLD_DATA)
-export OPENROUTER_API_KEY=...                # or DEEPSEEK_API_KEY + --base-url https://api.deepseek.com --model deepseek-chat
+uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python alfworld openai numpy pytest pyyaml
+.venv/bin/alfworld-download                  # sets up ~/.cache/alfworld (2.2 GB; or set $ALFWORLD_DATA)
+# API key: put it in .env (gitignored), e.g.  OPENROUTER_API_KEY=sk-or-...  or  DEEPSEEK_API_KEY=sk-...
+# run_layer2 loads .env automatically. Presets (layer2/agent.py, see NOTES.md):
+#   --provider openrouter [--pin-provider baidu/fp8]   deepseek/deepseek-v3.2, reasoning off (default)
+#   --provider deepseek                                 DeepSeek's own API: deepseek-flash (V4.1), thinking off
 
 # 1) pick the admission tasks once and commit this file so the whole team uses the same 48
 python -m layer2.tasks --split valid_seen --per-type 8 --seed 0 --out splits/valid_seen_48.json
@@ -43,6 +46,16 @@ python -m layer2.run_layer2 --simulate --candidates examples/candidates_example.
 # 4) real run on the Layer 1 output, with Layer 3 turned on
 python -m layer2.run_layer2 --tasks splits/valid_seen_48.json \
     --candidates <layer1_output>.jsonl --out results/layer2 --aa-repeats 3 --workers 8 --bisect
+```
+
+Candidate skills (spec §5) are built from the no-skill train run:
+
+```bash
+python -m layer2.run_library --tasks splits/train_120.json --out results/E0_train --cache results/episodes.jsonl \
+    --provider openrouter --pin-provider baidu/fp8 --workers 12
+python -m skillgen.build generate --train-run results/E0_train --out data --provider openrouter --pin-provider baidu/fp8
+# fill data/annotations/paraphrase_check.csv and harmful_check.csv (yes/no), then
+python -m skillgen.build apply-checks --out data     # writes data/skills/stageC_candidates.jsonl
 ```
 
 Input format (one JSON object per line; `batch` is required):
@@ -64,20 +77,26 @@ Episodes = 48 × (A/A repeats + number of batches + Layer 3 tests). When a batch
 
 ## Layer 3: bisection (`--bisect`)
 
-It runs only when Layer 2 rejects a whole batch:
+It runs only when Layer 2 rejects a whole batch. The default (`--bisect-mode spec`, `layer3/screen.py`) follows the implementation spec §7.3 (`screen_batch`):
 
-1. Split the batch into a left half and a right half.
-2. Test the left half against the current library, using the same paired test and rule as Layer 2. If it passes, it goes into the library.
-3. Test the right half against the library as it is now, which includes the left half if that was admitted.
-4. A half that fails is split again. A single skill that fails is rejected.
+1. **Every** sub-test is a paired test against the same reference library `L_ref` (the library before this round), with the same rule as Layer 2.
+2. A rejected subset is split at `mid = len // 2` (9 skills → 4 + 5). An accepted subset is kept whole. A single skill that is rejected is a culprit.
+3. **Combined check:** the union of the accepted pieces is tested once more against `L_ref`. If it fails, an *interaction* event is logged and the accepted pieces are merged greedily (largest first, then higher net, then batch position); a piece is added only if the merged set still passes.
+4. The new library is `L_ref + admitted` (batch order). That run is already cached, so it is next round's baseline for free.
 
-So only the harmful skills are rejected, and the good skills in the same batch are kept.
+Subsets are identified by their skill ids, so nothing is tested twice. On the spec's oracle (§7.3 table) this reproduces all four rows; for a batch of 8 with 3 harmful skills it tests 10–14 subsets (mean 12.9), for 9 with 3 harmful 10–16 (mean 13.9), including the Layer 2 root test.
 
-Outputs: `layer3_trace.jsonl` has one line per sub-test. `summary.md` gets a Layer 3 table, where the path `LR` means "the right half of the left half". `rejected.jsonl` lists the skills that were finally rejected.
+Outputs: `layer3_trace.jsonl` has one line per sub-test (phase `bisect` / `combined` / `merge`, depth, path, repaired/regressed, new episodes). `layer3_batches.jsonl` has one line per rejected batch (subsets tested, max depth, culprits, interaction event, episodes). `summary.md` gets both tables. `rejected.jsonl` lists the skills that were finally rejected.
 
-`--max-bisect-tests N` limits the tests per rejected batch. When the limit is hit, any group not yet resolved is rejected as a whole.
+`--bisect-mode sequential` runs the earlier `Bisector` (`layer3/bisection.py`): the right half is tested on top of the admitted left half, `mid = ceil(len / 2)`, no combined check. `--max-bisect-tests N` applies to this mode only.
 
 A different Layer 3 can be plugged in with `--on-reject module:function`. The function receives `(gate, library, batch, decision)` and returns the skills to admit.
+
+## Noise threshold, shared cache, budget
+
+- `--noise-rule spec` (default): `k = max(1, ceil(f / 2))`, where `f` is the number of tasks whose outcome differs between A/A runs 0 and 1 (spec §7.2). `--noise-rule one-direction` keeps the earlier rule (largest one-direction flip count). `noise.json` records both.
+- `--cache PATH` lets several strategies share one episode cache, e.g. S2 (no `--bisect`) and S3 (`--bisect`) reuse the A/A runs and every common paired test.
+- `--budget-usd X` stops before any library run that could push the cumulative cost (everything in the cache file, from token usage × `--price-in/--price-out` per Mtok) over X; `--max-episodes N` caps new episodes in one invocation. When a cap is hit the run exits with code 2 and writes no partial results; rerunning the same command resumes from the cache.
 
 ## Things to know
 
@@ -86,4 +105,4 @@ A different Layer 3 can be plugged in with `--on-reject module:function`. The fu
 - **Crashed episodes** (API errors) are retried twice. After that the task is dropped from that comparison and listed in `dropped`.
 - If your teammates already have an agent harness, wrap it in a class with `executor = "process"` and `run(task, skills, repeat) -> EpisodeResult`, and pass it to `PairedEvaluator`. Nothing else needs to change. The ALFWorld env code in `agent.py` follows `alfworld`'s own `AlfredTWEnv` setup, but I couldn't install ALFWorld here, so run the pilot before the full run.
 
-Tests: `python -m pytest -q` (17 tests: the fake agent, the paired logic, cache reuse, bisection, the Layer 3 hook, and the ReAct loop against a mocked env and LLM).
+Tests: `python -m pytest -q` (46 tests: the fake agent, the paired logic, cache reuse, both bisection modes, the spec's unit tests 4 and 5 for Layer 3, the shared cache, the budget guard, and the ReAct loop against a mocked env and LLM).

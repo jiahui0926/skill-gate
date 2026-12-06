@@ -16,6 +16,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterable, Sequence
 
+# Known-harmful kinds: "harmful" in the example file, "wrong_step" / "over_general"
+# in the spec's candidates.jsonl. Used for analysis and the fake agent only.
+HARMFUL_KINDS = frozenset({"harmful", "wrong_step", "over_general"})
+
 
 @dataclass(frozen=True)
 class Skill:
@@ -35,16 +39,20 @@ class Skill:
         return d
 
 
-def library_key(skills: Sequence[Skill]) -> str:
+def library_key(skills: Sequence[Skill], salt: str = "") -> str:
     """Identity of a library *as it appears in the prompt*.
 
     Order matters because the skills are appended to the system prompt in
     order, so [a, b] and [b, a] are different prompts and get different keys.
+    `salt` (the runner's signature: model, prompt version, decoding settings)
+    keeps runs with different agent settings apart in a shared cache.
     """
     h = hashlib.sha1()
     for s in skills:
         h.update(s.text.strip().encode("utf-8"))
         h.update(b"\x1e")
+    if salt:
+        h.update(b"\x1d" + salt.encode("utf-8"))
     return h.hexdigest()[:16]
 
 
@@ -86,10 +94,13 @@ def group_batches(skills: Sequence[Skill]) -> list[list[Skill]]:
 
 
 def format_library(skills: Sequence[Skill]) -> str:
-    """How the library is rendered into the agent's system prompt."""
+    """How the library is rendered into the agent's system prompt (spec §4.4):
+    numbered in library order; never exposes ids, kinds or provenance."""
     if not skills:
         return ""
-    lines = ["Here are some skills learned from previous tasks. Use them when they apply:"]
+    lines = ["## Skills",
+             "The following skills may help. Use a skill only when its condition applies "
+             "to the current task."]
     for i, s in enumerate(skills, 1):
-        lines.append(f"Skill {i}. {s.text.strip()}")
+        lines += ["", f"### Skill {i}", s.text.strip()]
     return "\n".join(lines)

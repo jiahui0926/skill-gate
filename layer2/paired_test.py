@@ -62,8 +62,12 @@ class PairedEvaluator:
         self.workers, self.max_retries = workers, max_retries
         self.episodes_run = 0
 
+    def key(self, skills: Sequence[Skill]) -> str:
+        """Cache key: the library, salted with the runner's settings if it has a signature."""
+        return library_key(skills, getattr(self.runner, "signature", ""))
+
     def outcomes(self, skills: Sequence[Skill], repeat: int = 0) -> dict[str, EpisodeResult]:
-        key = library_key(skills)
+        key = self.key(skills)
         todo = [t for t in self.tasks if self.cache.get(key, t.task_id, repeat) is None]
         for attempt in range(self.max_retries + 1):
             if not todo:
@@ -213,6 +217,20 @@ def calibrate_noise(evaluator: PairedEvaluator, skills: Sequence[Skill],
         worst = max(worst, pr.n_broken, pr.n_fixed)
     rates = [float(np.mean([r.success for r in run.values()])) for run in runs]
     return NoiseEstimate(threshold=max(floor, worst), pairs=pairs, success_rates=rates, floor=floor)
+
+
+def spec_k(f: int) -> int:
+    """Spec §7.2: k = max(1, ceil(f / 2)), where f is the number of tasks whose
+    outcome differs (either direction) between two identical runs (repeat 0 vs 1)."""
+    return max(1, math.ceil(f / 2))
+
+
+def flip_noise_f(noise: NoiseEstimate) -> int | None:
+    """f for the spec rule: total flips between repeat 0 and repeat 1."""
+    for p in noise.pairs:
+        if list(p["runs"]) == [0, 1]:
+            return p["success_to_fail"] + p["fail_to_success"]
+    return None
 
 
 # --------------------------------------------------------------------------- #

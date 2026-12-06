@@ -37,8 +37,12 @@ def task_type_of(task_dir: str) -> str | None:
     return None
 
 
-def discover(split: str = "valid_seen", data_root: str | None = None) -> list[Task]:
-    root = Path(data_root or os.environ.get("ALFWORLD_DATA", "~/.cache/alfworld")).expanduser()
+def data_root(path: str | None = None) -> Path:
+    return Path(path or os.environ.get("ALFWORLD_DATA", "~/.cache/alfworld")).expanduser()
+
+
+def discover(split: str = "valid_seen", data_root_: str | None = None) -> list[Task]:
+    root = data_root(data_root_)
     split_dir = root / "json_2.1.1" / split
     if not split_dir.is_dir():
         raise FileNotFoundError(
@@ -70,14 +74,27 @@ def stratified_sample(tasks: list[Task], per_type: int = 8, seed: int = 0) -> li
 
 
 def save_tasks(tasks: list[Task], path: str | Path) -> None:
+    """Game files under the ALFWorld data root are stored relative to it, so the split
+    file is portable across machines (resolved again by load_tasks)."""
+    root = data_root().resolve()
+    rows = []
+    for t in tasks:
+        d = asdict(t)
+        g = Path(t.gamefile)
+        if g.is_absolute() and g.resolve().is_relative_to(root):
+            d["gamefile"] = g.resolve().relative_to(root).as_posix()
+        rows.append(d)
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
-        json.dump([asdict(t) for t in tasks], f, indent=1)
+        json.dump(rows, f, indent=1)
 
 
 def load_tasks(path: str | Path) -> list[Task]:
+    root = data_root()
     with open(path, encoding="utf-8") as f:
-        return [Task(**d) for d in json.load(f)]
+        rows = json.load(f)
+    return [Task(**{**d, "gamefile": d["gamefile"] if Path(d["gamefile"]).is_absolute()
+                    else str(root / d["gamefile"])}) for d in rows]
 
 
 if __name__ == "__main__":

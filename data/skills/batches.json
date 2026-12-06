@@ -1,0 +1,61 @@
+{
+ "batches": {
+  "B1": [
+   "nat_clean_01",
+   "nat_cool_01",
+   "nat_examine_01",
+   "nat_heat_01",
+   "nat_pick_two_03",
+   "nat_heat_03",
+   "nat_pick_two_01",
+   "para_examine_01"
+  ],
+  "B2": [
+   "og_examine_01",
+   "nat_heat_04",
+   "og_heat_01",
+   "nat_pick_03",
+   "nat_clean_02",
+   "nat_pick_two_02",
+   "ws_cool_01",
+   "para_clean_01"
+  ],
+  "B3": [
+   "nat_pick_two_04",
+   "nat_examine_03",
+   "nat_cool_02",
+   "nat_cool_04",
+   "nat_examine_02",
+   "nat_cool_03",
+   "nat_clean_04",
+   "para_cool_01",
+   "nat_heat_02"
+  ],
+  "B4": [
+   "ws_clean_01",
+   "og_cool_01",
+   "nat_examine_04",
+   "nat_pick_02",
+   "nat_pick_04",
+   "nat_pick_01",
+   "nat_clean_03",
+   "ws_heat_01",
+   "para_heat_01"
+  ]
+ },
+ "info": {
+  "sizes": [
+   8,
+   8,
+   9,
+   9
+  ],
+  "natural_slots": [
+   3,
+   4,
+   8,
+   5
+  ],
+  "n_natural_non_original": 20
+ }
+}

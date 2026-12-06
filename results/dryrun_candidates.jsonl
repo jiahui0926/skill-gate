@@ -1,0 +1,1 @@
+{"id": "heat_01", "task_type": "heat", "kind": "natural", "batch": 0, "text": "When: the task asks you to heat an object and place it somewhere. Steps: 1. Find the object and take it. 2. Go to the microwave and heat the object with it. 3. Go to the target receptacle and put the object in/on it."}

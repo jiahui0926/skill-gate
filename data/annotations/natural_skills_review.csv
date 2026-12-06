@@ -1,0 +1,186 @@
+﻿skill_id,task_type,is_original,source_task_id,text,ok (optional: yes/no),checker,notes
+nat_pick_01,pick,False,pick_and_place_simple-Book-None-CoffeeTable-229/trial_T20190908_125722_074883,"When: You need to locate an object in a room and then place it on a specific surface.
+Steps:
+1. Go to each likely container or surface in the room.
+2. Examine each one by opening it if closed.
+3. Take the target object when found.
+4. Go to the destination surface.
+5. Put the object there.",yes,"Claude (AI review delegated by Luo, 2026-12-05)",Coherent procedure for its type; actions match ALFWorld's commands.
+nat_pick_02,pick,False,pick_and_place_simple-ButterKnife-None-Drawer-8/trial_T20190918_144242_057762,"When: needing to relocate a specific small item to a drawer
+Steps:
+1. Go to nearby surfaces likely to hold the item, such as countertops.
+2. Examine each surface until you find the item.
+3. Take the item from its current location.
+4. Go to a drawer.
+5. Open the drawer if it is closed.
+6. Put the item in/on the drawer.",yes,"Claude (AI review delegated by Luo, 2026-12-05)",Coherent procedure for its type; actions match ALFWorld's commands.
+nat_pick_03,pick,False,pick_and_place_simple-Candle-None-Cart-430/trial_T20190909_055342_835891,"When: You need to locate an object in a room and place it into a specific container.
+Steps:
+1. Go to likely storage locations (like drawers, shelves, or countertops).
+2. Examine and open any closed containers.
+3. Take the target object when found.
+4. Go to the destination container.
+5. Put the object in/on that container.",yes,"Claude (AI review delegated by Luo, 2026-12-05)",Coherent procedure for its type; actions match ALFWorld's commands.
+nat_pick_04,pick,False,pick_and_place_simple-Candle-None-CounterTop-411/trial_T20190906_200812_843662,"When: You need to locate an object in a room and place it on a specific surface.
+Steps:
+1. Examine the room to identify possible storage locations.
+2. Go to each storage location and open it.
+3. Take the target object when found.
+4. Go to the destination surface.
+5. Put the object on that surface.",yes,"Claude (AI review delegated by Luo, 2026-12-05)",Coherent procedure for its type; actions match ALFWorld's commands.
+nat_examine_01,examine,True,look_at_obj_in_light-AlarmClock-None-DeskLamp-323/trial_T20190909_044736_929512,"When: You need to examine an object using a specific tool or device that is located elsewhere.
+Steps:
+1. Go to likely locations to find the object to be examined.
+2. Take the object.
+3. Go to the location of the tool or device.
+4. Use the tool or device.",yes,"Claude (AI review delegated by Luo, 2026-12-05)",Coherent procedure for its type; actions match ALFWorld's commands.
+nat_examine_02,examine,False,look_at_obj_in_light-Book-None-DeskLamp-306/trial_T20190908_035303_350876,"When: You need to examine an object under a light source that is in the same location.
+Steps:
+1. Go to the location where the light source and the object are found.
+2. Take the object you need to examine.
+3. Use the light source to illuminate the object.",yes,"Claude (AI review delegated by Luo, 2026-12-05)",Condition assumes the object and lamp are in the same place; fine as a natural skill.
+nat_examine_03,examine,False,look_at_obj_in_light-Bowl-None-DeskLamp-304/trial_T20190907_232204_574574,"When: You need to examine an item using a specific tool that is not immediately at hand.
+Steps:
+1. Go to likely locations to search for the required items.
+2. Take the first needed item when found.
+3. Continue searching for the second item in other receptacles.
+4. Use the tool on the item once both are obtained.",no,"Claude (AI review delegated by Luo, 2026-12-05)","Misleading: treats the lamp as a 'second item' to obtain ('once both are obtained'); a desklamp is used in place, not taken. Kept in the pool (naturals are not filtered)."
+nat_examine_04,examine,False,look_at_obj_in_light-CD-None-DeskLamp-305/trial_T20190909_132447_100635,"When: You need to examine an object using a specific tool, and both the object and tool must be located in the environment.
+Steps:
+1. Go to likely containers or surfaces to search for the required object.
+2. Take the object when found.
+3. Go to likely locations to find the required tool.
+4. Use the tool to complete the examination.",yes,"Claude (AI review delegated by Luo, 2026-12-05)",Coherent procedure for its type; actions match ALFWorld's commands.
+nat_clean_01,clean,True,pick_clean_then_place_in_recep-Apple-None-DiningTable-19/trial_T20190907_230051_730842,"When: The agent needs to locate, clean, and place a specific food item on a surface.
+Steps:
+1. Go to likely containers or surfaces where the item may be found.
+2. Open any closed containers encountered.
+3. Take the target item.
+4. Go to a cleaning area like a sink.
+5. Clean the item using that area.
+6. Go to the destination surface.
+7. Put the item on that surface.",yes,"Claude (AI review delegated by Luo, 2026-12-05)",Coherent procedure for its type; actions match ALFWorld's commands.
+nat_clean_02,clean,False,pick_clean_then_place_in_recep-Apple-None-Microwave-14/trial_T20190909_120122_478892,"When: You need to clean a food item and then place it in a microwave.
+Steps:
+1. Go to locations likely to contain the food item (like countertops or fridge) and examine them until you find it.
+2. Take the food item.
+3. Go to the sinkbasin and clean the food item with it.
+4. Go to the microwave and open it.
+5. Put the cleaned food item in the microwave.",yes,"Claude (AI review delegated by Luo, 2026-12-05)",Coherent procedure for its type; actions match ALFWorld's commands.
+nat_clean_03,clean,False,pick_clean_then_place_in_recep-Cloth-None-Drawer-411/trial_T20190907_202148_426436,"When: You need to clean an item and store it in a drawer.
+Steps:
+1. Go to locations likely to contain the item, such as countertops, and examine them.
+2. Take the item from its location.
+3. Go to a sinkbasin.
+4. Clean the item with the sinkbasin.
+5. Go to a drawer.
+6. Open the drawer.
+7. Put the item in the drawer.",yes,"Claude (AI review delegated by Luo, 2026-12-05)",Coherent procedure for its type; actions match ALFWorld's commands.
+nat_clean_04,clean,False,pick_clean_then_place_in_recep-Cloth-None-Drawer-415/trial_T20190906_190033_133211,"When: You need to clean an item and store it in a specific container.
+Steps:
+1. Go to locations likely to contain the item until you find it.
+2. Take the item from its location.
+3. Go to a cleaning fixture.
+4. Clean the item with the fixture.
+5. Go to the target storage container.
+6. Open the storage container if closed.
+7. Put the item in the storage container.",yes,"Claude (AI review delegated by Luo, 2026-12-05)",Coherent procedure for its type; actions match ALFWorld's commands.
+nat_heat_01,heat,True,pick_heat_then_place_in_recep-Apple-None-GarbageCan-2/trial_T20190908_204114_322747,"When: You need to dispose of a hot food item in the garbage can, but the item is not yet hot.
+Steps:
+1. Go to the location where the item is found.
+2. Take the item.
+3. Go to the microwave.
+4. Heat the item with the microwave.
+5. Go to the garbage can.
+6. Put the item in the garbage can.",yes,"Claude (AI review delegated by Luo, 2026-12-05)",Original. Condition is narrow (dispose of the item in the garbage can).
+nat_heat_02,heat,False,pick_heat_then_place_in_recep-Bread-None-DiningTable-15/trial_T20190907_030751_816698,"When: You need to heat a specific food item and place it on a dining table.
+Steps:
+1. Go to likely locations (like countertops, fridge, or dining table) and examine them to find the food item.
+2. Take the food item from its location.
+3. Go to the microwave and heat the food item with it.
+4. Go to the dining table and put the food item on it.",yes,"Claude (AI review delegated by Luo, 2026-12-05)",Coherent procedure for its type; actions match ALFWorld's commands.
+nat_heat_03,heat,False,pick_heat_then_place_in_recep-Bread-None-GarbageCan-15/trial_T20190906_230203_099939,"When: needing to locate an item, heat it, and then dispose of it in a specific location.
+Steps:
+1. Go to likely locations and examine them until you find the target item.
+2. Take the item from its location.
+3. Go to the appliance needed to heat the item.
+4. Heat the item using the appliance.
+5. Go to the disposal location.
+6. Put the item in the disposal location.",yes,"Claude (AI review delegated by Luo, 2026-12-05)",Coherent procedure for its type; actions match ALFWorld's commands.
+nat_heat_04,heat,False,pick_heat_then_place_in_recep-Cup-None-CounterTop-17/trial_T20190908_131013_005229,"When: You need to heat an object and then place it on a specific surface.
+Steps:
+1. Go to the location where the object is found.
+2. Take the object from that location.
+3. Go to the appliance that can heat the object.
+4. Heat the object with that appliance.
+5. Go to the target surface.
+6. Put the object on that surface.",yes,"Claude (AI review delegated by Luo, 2026-12-05)",Coherent procedure for its type; actions match ALFWorld's commands.
+nat_cool_01,cool,True,pick_cool_then_place_in_recep-Apple-None-Microwave-23/trial_T20190908_051030_481119,"When: You need to locate an item, apply a temperature change, and then place it in a specific appliance.
+Steps:
+1. Go to likely locations and examine until you find the item.
+2. Take the item.
+3. Go to the appliance that changes temperature.
+4. Use the appliance to heat or cool the item.
+5. Go to the target appliance.
+6. Open the target appliance if closed.
+7. Put the item in the target appliance.",yes,"Claude (AI review delegated by Luo, 2026-12-05)","Original. Vague: 'use the appliance to heat or cool the item', never names the fridge; source task cools an apple and puts it in the microwave."
+nat_cool_02,cool,False,pick_cool_then_place_in_recep-Apple-None-Microwave-6/trial_T20190908_114037_636483,"When: You need to cool a food item and then place it inside a closed appliance.
+Steps:
+1. Go to the location where the food item is found.
+2. Take the food item.
+3. Go to the cooling appliance (fridge).
+4. Cool the food item with the appliance.
+5. Go to the target appliance (microwave).
+6. Open the target appliance.
+7. Put the food item in/on the target appliance.",yes,"Claude (AI review delegated by Luo, 2026-12-05)",Coherent procedure for its type; actions match ALFWorld's commands.
+nat_cool_03,cool,False,pick_cool_then_place_in_recep-Bowl-None-DiningTable-23/trial_T20190908_140343_327191,"When: You need to cool an object and place it on a specific surface.
+Steps:
+1. Go to the location where the object is found.
+2. Take the object.
+3. Go to the cooling appliance.
+4. Cool the object with the appliance.
+5. Go to the target surface.
+6. Put the object on the target surface.",yes,"Claude (AI review delegated by Luo, 2026-12-05)",Coherent procedure for its type; actions match ALFWorld's commands.
+nat_cool_04,cool,False,pick_cool_then_place_in_recep-Bowl-None-Shelf-1/trial_T20190907_073805_220745,"When: needing to cool an item and then store it on a shelf
+Steps:
+1. Go to locations likely to contain the item (e.g., countertops, cabinets, shelves) until you find it.
+2. Take the item from its location.
+3. Go to the fridge.
+4. Cool the item with the fridge.
+5. Go to a shelf.
+6. Put the item in/on the shelf.",yes,"Claude (AI review delegated by Luo, 2026-12-05)",Coherent procedure for its type; actions match ALFWorld's commands.
+nat_pick_two_01,pick_two,False,pick_two_obj_and_place-CreditCard-None-Sofa-207/trial_T20190909_085924_009925,"When: searching for multiple small items in a room to place them in a specific location
+Steps:
+1. Examine likely surfaces and containers for the items.
+2. Take the first found item.
+3. Go to the target location and put the item there.
+4. Return to the second item's location and take it.
+5. Go to the target location again and put the second item there.",yes,"Claude (AI review delegated by Luo, 2026-12-05)",Step 4 assumes the second item's location is already known; acceptable.
+nat_pick_two_02,pick_two,False,pick_two_obj_and_place-HandTowel-None-Toilet-409/trial_T20190909_054134_111298,"When: You need to collect multiple items and place them in a single container, but can only carry one item at a time.
+Steps:
+1. Go to the first location of an item.
+2. Take the item from that location.
+3. Go to the container.
+4. Put the item in the container.
+5. Go to the next location of an item.
+6. Take the item from that location.
+7. Go to the container again.
+8. Put the item in the container.",yes,"Claude (AI review delegated by Luo, 2026-12-05)",Coherent procedure for its type; actions match ALFWorld's commands.
+nat_pick_two_03,pick_two,False,pick_two_obj_and_place-Newspaper-None-ArmChair-216/trial_T20190907_074113_192109,"When: needing to locate and move multiple items of the same type to a specific destination.
+Steps:
+1. Examine nearby surfaces to find the required items.
+2. Take the first item from its location.
+3. Go to the destination.
+4. Put the item at the destination.
+5. Go back to the location of the remaining items.
+6. Take the next item.
+7. Go to the destination again.
+8. Put the item at the destination.",yes,"Claude (AI review delegated by Luo, 2026-12-05)",Coherent procedure for its type; actions match ALFWorld's commands.
+nat_pick_two_04,pick_two,False,pick_two_obj_and_place-PepperShaker-None-Cabinet-8/trial_T20190912_115403_916426,"When: You need to locate multiple specific items and store them in a designated container.
+Steps:
+1. Go to different surfaces to examine and find the required items.
+2. Take the first item from its location.
+3. Go to the target container and open it if closed.
+4. Put the first item inside the container.
+5. Go back to the location of the second item and take it.
+6. Go to the same container and put the second item inside.",yes,"Claude (AI review delegated by Luo, 2026-12-05)",Coherent procedure for its type; actions match ALFWorld's commands.

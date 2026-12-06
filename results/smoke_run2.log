@@ -1,0 +1,20 @@
+2026-12-05 20:02:55,709 INFO noise threshold = 1 ({'rule': 'given'})
+2026-12-05 20:02:55,709 INFO library fdeb0df733d755bc (1 skills) repeat 0: running 2 episodes
+2026-12-05 20:04:03,453 INFO batch ['heat_01']: base 0.500 -> new 0.500 | fixed 0 broken 0 | ADMIT
+# Layer 2 summary
+
+Noise threshold: **1** (given) (A/A flips: [], A/A success rates: [], floor 1)
+
+## Layer 2: whole batches
+
+| batch | size | base SR | new SR | Δ (95% CI) | fixed | broken | McNemar p | decision | admitted in the end |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 1 | 0.500 | 0.500 | +0.000 (+0.000, +0.000) | 0 | 0 | 1.000 | ADMIT | 1 |
+
+## Result
+
+Final library size: 1. Layer 3 tests: 0. Episodes run this invocation: 2.
+
+Per-type fixed/broken for each batch:
+- batch 0: cool +0/-0, heat +0/-0
+

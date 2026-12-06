@@ -139,7 +139,7 @@ def test_react_runner_loop_with_fake_env_and_llm(tmp_path, monkeypatch):
             return ("banner\n\nYou are in a room. Your task is to: heat some egg and put it in countertop.",), \
                    {"won": [False], "admissible_commands": [["go to fridge 1"]]}
         def step(self, acts):
-            won = acts[0] == "put egg 1 in/on countertop 1"
+            won = acts[0] == "move egg 1 to countertop 1"   # ALFWorld 0.4 grammar; agent says "put"
             return (f"You did {acts[0]}",), [0], [won], {"won": [won], "admissible_commands": [[]]}
         def close(self): pass
 
@@ -159,7 +159,7 @@ def test_react_runner_loop_with_fake_env_and_llm(tmp_path, monkeypatch):
     res = r.run(Task("t/trial_0", "/x", "heat"), [Skill("h", "When: heat. Steps: 1. microwave.")], 0)
     assert res.success and res.steps == 4
     assert res.extra["prompt_tokens"] == 400
-    assert "Skill 1. When: heat." in prompts[0]
+    assert "### Skill 1\nWhen: heat." in prompts[0]          # spec §4.4 format
     assert len(list(tmp_path.rglob("*.json"))) == 1
 
 
@@ -216,3 +216,19 @@ def test_cli_with_bisection_keeps_good_skills_and_drops_harmful(tmp_path):
     trace = [json.loads(l) for l in open(tmp_path / "layer3_trace.jsonl")]
     assert trace and all(t["layer"] == 3 for t in trace)
     assert {"heat_bad", "cool_bad"} <= {s.id for s in load_skills(tmp_path / "rejected.jsonl")}
+
+
+def test_split_files_store_portable_paths(tmp_path, monkeypatch):
+    from layer2.tasks import Task, load_tasks, save_tasks
+    root = tmp_path / "alfworld"
+    g = root / "json_2.1.1" / "valid_seen" / "x" / "trial_0" / "game.tw-pddl"
+    g.parent.mkdir(parents=True)
+    g.write_text("{}")
+    monkeypatch.setenv("ALFWORLD_DATA", str(root))
+    save_tasks([Task("x/trial_0", str(g), "heat"), Task("y/trial_0", "/elsewhere/game.tw-pddl", "cool")], tmp_path / "s.json")
+    raw = json.loads((tmp_path / "s.json").read_text())
+    assert raw[0]["gamefile"] == "json_2.1.1/valid_seen/x/trial_0/game.tw-pddl"   # relative to the data root
+    assert raw[1]["gamefile"] == "/elsewhere/game.tw-pddl"                          # outside the root: unchanged
+    other = tmp_path / "other_machine"
+    monkeypatch.setenv("ALFWORLD_DATA", str(other))
+    assert load_tasks(tmp_path / "s.json")[0].gamefile == str(other / "json_2.1.1/valid_seen/x/trial_0/game.tw-pddl")
