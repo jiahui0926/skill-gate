@@ -53,6 +53,28 @@ Checked on 2026-12-05. Spec = "Skill-Library Admission Experiments — Implement
 - Fix: a code check now rejects edit wording (`instead`, `rather than`, `wrong`, `incorrect`, `mistake`) in a wrong_step's new step, and `python -m skillgen.build regenerate --ids ws_heat_01` regenerated only that variant (the first new attempt again had "instead" and was rejected by the check; the second passed). The wrong_step prompt itself is unchanged, so all three wrong_step variants come from the same prompt. The new `ws_heat_01` was reviewed and marked yes.
 - `apply-checks` → 33 `human_checked` (all 10 derived skills + 23 naturals) and `data/skills/stageC_candidates.jsonl` (34 skills in 4 batches) written.
 
+## Stage C: S2 (Layer 2) and S3 (Layer 2 + Layer 3) on val_48 (2026-12-05)
+
+Run: `run_layer2` with `data/skills/stageC_candidates.jsonl`, shared cache, k = 2 (from the cached A/A), 16 workers. S2 took 464 s and S3 4041 s, with no infrastructure failures. Full report: `results/stageC_report.md`. Transcripts are in `results/stageC_*/transcripts.tar.gz`.
+
+| strategy | final library | harmful admitted | non-harmful rejected | paired tests | val episodes |
+|---|---|---|---|---|---|
+| S2 | 16 (B1 + B2) | 3/6 (ws_cool_01, og_heat_01, og_examine_01) | 15 | 4 | 240 |
+| S3 | 18 (B1 + B2 + nat_cool_03 + para_heat_01) | 3/6 (same) | 13 | 36 | 1,776 |
+
+- Layer 2: B1 +3/−1 admit; **B2 (3 harmful) +4/−0 admit**; B3 (no harmful) +2/−4 reject; B4 +1/−4 (S3: +1/−3) reject.
+- Layer 3 tested 17 subsets each for B3 and B4 (2n−1, i.e. every singleton). 8 culprits per batch; in B4, 3 of the 8 were harmful (ws_clean_01, og_cool_01, ws_heat_01), and in B3, 0 of 8.
+- **Cost**: S3 needed 36 paired tests, compared with 34 for per-skill testing, so bisection cost more than testing every skill alone here.
+
+Diagnostics (from cached runs, no new episodes):
+- **Winner's curse in the shared reference.** All round-3/4 tests reuse the single run of L_ref = B1+B2 (SR 0.917), and that run is the one that got B2 admitted. The 34 runs tested against it average 0.865 (median 0.865); only 2 of 34 reach 0.917. The "regressions" concentrate on flaky tasks: a pick_two SprayBottle task regressed in 18 of 32 sub-tests and a pick_and_place SprayBottle task in 17. The reference's SR is biased upward, so almost every candidate shows net < 0.
+- B2's gains were +3 on pick_two (the type that produced all 4 A/A flips) and +1 on heat. Cool tasks showed +0/−0 despite ws_cool_01.
+- The rule rejects a no-change: the empty-library A/A pair (repaired 1, regressed 3) is rejected.
+- Sensitivity (spec §7.2): k ∈ {1, 2, 3} and "net ≥ 0 only" give the same decision on all 36 tested subsets. The decisions are driven by repaired < regressed, not by k.
+- Interpretation: with single runs and a reused reference, the batch test is dominated by noise and selection bias in this setting. Whether the 13 rejected non-harmful skills are false rejections needs E4 (each skill alone against the empty library).
+
+Spend after stage C: $5.63 of $20 (OpenRouter).
+
 ## ALFWorld behaviors observed (environment, not harness; identical across conditions)
 
 - **Nested receptacles can satisfy a goal early.** In `pick_cool_then_place_in_recep-Mug-None-CoffeeMachine-16`, the mug starts both on countertop 2 and in coffeemachine 1. Taking it from the countertop keeps the `inReceptacle(mug, coffeemachine)` fact, so cooling it already satisfies the goal. This was reproduced by exact replay. We use the env's `won` flag as the spec says.
