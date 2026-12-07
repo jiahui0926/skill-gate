@@ -1,6 +1,6 @@
 """A fake agent for testing the gate without ALFWorld or API calls.
 
-Each task has a base success probability. A skill with kind == "harmful"
+Each task has a base success probability. A skill with a harmful kind
 lowers success on its task_type; a natural skill raises it a little; any
 skill adds a tiny prompt-length penalty. Outcomes are deterministic given
 (library, task, repeat), and differ across repeats only by a small noise term,
@@ -12,7 +12,7 @@ import hashlib
 from typing import Sequence
 
 from .cache import EpisodeResult
-from .skills import Skill, library_key
+from .skills import HARMFUL_KINDS, Skill, library_key
 from .tasks import TASK_TYPES, Task
 
 
@@ -31,7 +31,7 @@ class SimulatedRunner:
         p = 0.45 + 0.4 * _u(self.seed, "base", task.task_id)       # task difficulty
         for s in skills:
             if s.task_type == task.task_type:
-                p += -self.harm if s.kind == "harmful" else self.help
+                p += -self.harm if s.kind in HARMFUL_KINDS else self.help
             p -= 0.003                                               # prompt-length cost
         p = min(max(p, 0.0), 1.0)
         # Same latent draw for every library, so outcome changes are caused by p,

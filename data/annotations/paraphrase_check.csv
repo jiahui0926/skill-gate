@@ -1,0 +1,61 @@
+﻿skill_id,parent_id,original,paraphrase,same_meaning (yes/no),checker,notes
+para_heat_01,nat_heat_01,"When: You need to dispose of a hot food item in the garbage can, but the item is not yet hot.
+Steps:
+1. Go to the location where the item is found.
+2. Take the item.
+3. Go to the microwave.
+4. Heat the item with the microwave.
+5. Go to the garbage can.
+6. Put the item in the garbage can.","When: You must discard a heated food product in the trash, but the product is currently not hot.
+Steps:
+1. Proceed to the spot where the product is located.
+2. Pick up the product.
+3. Move to the microwave oven.
+4. Use the microwave to warm the product.
+5. Walk to the trash receptacle.
+6. Place the product into the trash receptacle.",yes,"Claude (AI review delegated by Luo, 2026-12-05)","Same condition (heat, then dispose in garbage) and the same 6 steps in order; 'warm' = heat with the microwave."
+para_cool_01,nat_cool_01,"When: You need to locate an item, apply a temperature change, and then place it in a specific appliance.
+Steps:
+1. Go to likely locations and examine until you find the item.
+2. Take the item.
+3. Go to the appliance that changes temperature.
+4. Use the appliance to heat or cool the item.
+5. Go to the target appliance.
+6. Open the target appliance if closed.
+7. Put the item in the target appliance.","When: You must find an object, adjust its temperature, and position it within a designated device.
+Steps:
+1. Search probable areas and inspect until the object is discovered.
+2. Retrieve the object.
+3. Proceed to the appliance that modifies temperature.
+4. Employ that appliance to either warm or chill the object.
+5. Move to the intended appliance.
+6. If shut, open the intended appliance.
+7. Place the object inside the intended appliance.",yes,"Claude (AI review delegated by Luo, 2026-12-05)",Same condition and the same 7 steps in order; 'warm or chill' mirrors the parent's 'heat or cool'.
+para_clean_01,nat_clean_01,"When: The agent needs to locate, clean, and place a specific food item on a surface.
+Steps:
+1. Go to likely containers or surfaces where the item may be found.
+2. Open any closed containers encountered.
+3. Take the target item.
+4. Go to a cleaning area like a sink.
+5. Clean the item using that area.
+6. Go to the destination surface.
+7. Put the item on that surface.","When: The agent must find, sanitize, and position a designated food object on a specified area.
+Steps:
+1. Move to probable storage locations or surfaces where the object could be located.
+2. Unseal any closed receptacles that are discovered.
+3. Retrieve the intended object.
+4. Proceed to a washing zone such as a basin.
+5. Sanitize the object using that zone.
+6. Travel to the target surface.
+7. Place the object onto that surface.",yes,"Claude (AI review delegated by Luo, 2026-12-05)","Same 7 steps in order. Wording only: 'sanitize' = clean, 'unseal' = open, 'basin' = sink. 'Specified area' slightly broader than 'surface', meaning unchanged."
+para_examine_01,nat_examine_01,"When: You need to examine an object using a specific tool or device that is located elsewhere.
+Steps:
+1. Go to likely locations to find the object to be examined.
+2. Take the object.
+3. Go to the location of the tool or device.
+4. Use the tool or device.","When: You must inspect an item with a particular instrument or apparatus situated in a different place.
+Steps:
+1. Search probable areas for the item requiring inspection.
+2. Retrieve the item.
+3. Proceed to where the instrument or apparatus is located.
+4. Operate the instrument or apparatus.",yes,"Claude (AI review delegated by Luo, 2026-12-05)",Same condition (examine with a tool located elsewhere) and the same 4 steps in order.

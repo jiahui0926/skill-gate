@@ -1,0 +1,22 @@
+{
+ "threshold": 2,
+ "pairs": [
+  {
+   "runs": [
+    0,
+    1
+   ],
+   "success_to_fail": 3,
+   "fail_to_success": 1
+  }
+ ],
+ "success_rates": [
+  0.7916666666666666,
+  0.75
+ ],
+ "floor": 1,
+ "rule": "spec",
+ "f_total_flips_runs_0_1": 4,
+ "k_spec": 2,
+ "threshold_one_direction": 3
+}

@@ -1,0 +1,214 @@
+2026-12-05 21:17:52,618 INFO noise threshold = 2 ({'rule': 'spec', 'f_total_flips_runs_0_1': 4, 'k_spec': 2, 'threshold_one_direction': 3})
+2026-12-05 21:17:52,621 INFO batch ['nat_clean_01', 'nat_cool_01', 'nat_examine_01', 'nat_heat_01', 'nat_pick_two_03', 'nat_heat_03', 'nat_pick_two_01', 'para_examine_01']: base 0.792 -> new 0.833 | fixed 3 broken 1 | ADMIT
+2026-12-05 21:17:52,623 INFO batch ['og_examine_01', 'nat_heat_04', 'og_heat_01', 'nat_pick_03', 'nat_clean_02', 'nat_pick_two_02', 'ws_cool_01', 'para_clean_01']: base 0.833 -> new 0.917 | fixed 4 broken 0 | ADMIT
+2026-12-05 21:17:52,624 INFO batch ['nat_pick_two_04', 'nat_examine_03', 'nat_cool_02', 'nat_cool_04', 'nat_examine_02', 'nat_cool_03', 'nat_clean_04', 'para_cool_01', 'nat_heat_02']: base 0.917 -> new 0.875 | fixed 2 broken 4 | REJECT
+2026-12-05 21:17:52,624 INFO L3 root     root   ['nat_pick_two_04', 'nat_examine_03', 'nat_cool_02', 'nat_cool_04', 'nat_examine_02', 'nat_cool_03', 'nat_clean_04', 'para_cool_01', 'nat_heat_02']: repaired 2 regressed 4 -> REJECT
+2026-12-05 21:17:52,624 INFO library 5d7f3ce646ac7f04 (20 skills) repeat 0: running 48 episodes
+2026-12-05 21:19:43,093 INFO batch ['nat_pick_two_04', 'nat_examine_03', 'nat_cool_02', 'nat_cool_04']: base 0.917 -> new 0.875 | fixed 1 broken 3 | REJECT
+2026-12-05 21:19:43,093 INFO L3 bisect   L      ['nat_pick_two_04', 'nat_examine_03', 'nat_cool_02', 'nat_cool_04']: repaired 1 regressed 3 -> REJECT
+2026-12-05 21:19:43,093 INFO library faa62d34d2febc11 (18 skills) repeat 0: running 48 episodes
+2026-12-05 21:19:59,805 INFO spent so far: $1.20 (50 episodes this run)
+2026-12-05 21:21:41,098 INFO batch ['nat_pick_two_04', 'nat_examine_03']: base 0.917 -> new 0.854 | fixed 1 broken 4 | REJECT
+2026-12-05 21:21:41,098 INFO L3 bisect   LL     ['nat_pick_two_04', 'nat_examine_03']: repaired 1 regressed 4 -> REJECT
+2026-12-05 21:21:41,098 INFO library 2d9e8dad171741ee (17 skills) repeat 0: running 48 episodes
+2026-12-05 21:21:58,513 INFO spent so far: $1.33 (100 episodes this run)
+2026-12-05 21:23:39,118 INFO batch ['nat_pick_two_04']: base 0.917 -> new 0.854 | fixed 0 broken 3 | REJECT
+2026-12-05 21:23:39,118 INFO L3 bisect   LLL    ['nat_pick_two_04']: repaired 0 regressed 3 -> REJECT
+2026-12-05 21:23:39,118 INFO library 462036a717a72da3 (17 skills) repeat 0: running 48 episodes
+2026-12-05 21:23:59,140 INFO spent so far: $1.47 (150 episodes this run)
+2026-12-05 21:25:29,157 INFO batch ['nat_examine_03']: base 0.917 -> new 0.896 | fixed 1 broken 2 | REJECT
+2026-12-05 21:25:29,158 INFO L3 bisect   LLR    ['nat_examine_03']: repaired 1 regressed 2 -> REJECT
+2026-12-05 21:25:29,158 INFO library 804c08781fdf2cb4 (18 skills) repeat 0: running 48 episodes
+2026-12-05 21:25:56,699 INFO spent so far: $1.61 (200 episodes this run)
+2026-12-05 21:27:20,534 INFO batch ['nat_cool_02', 'nat_cool_04']: base 0.917 -> new 0.896 | fixed 1 broken 2 | REJECT
+2026-12-05 21:27:20,534 INFO L3 bisect   LR     ['nat_cool_02', 'nat_cool_04']: repaired 1 regressed 2 -> REJECT
+2026-12-05 21:27:20,534 INFO library b6ba37e29ab3abdc (17 skills) repeat 0: running 48 episodes
+2026-12-05 21:27:52,519 INFO spent so far: $1.75 (250 episodes this run)
+2026-12-05 21:29:18,420 INFO batch ['nat_cool_02']: base 0.917 -> new 0.833 | fixed 0 broken 4 | REJECT
+2026-12-05 21:29:18,421 INFO L3 bisect   LRL    ['nat_cool_02']: repaired 0 regressed 4 -> REJECT
+2026-12-05 21:29:18,421 INFO library af187ef076e75e57 (17 skills) repeat 0: running 48 episodes
+2026-12-05 21:29:57,052 INFO spent so far: $1.89 (300 episodes this run)
+2026-12-05 21:31:26,523 INFO batch ['nat_cool_04']: base 0.917 -> new 0.833 | fixed 0 broken 4 | REJECT
+2026-12-05 21:31:26,523 INFO L3 bisect   LRR    ['nat_cool_04']: repaired 0 regressed 4 -> REJECT
+2026-12-05 21:31:26,524 INFO library 35afa4653a8b2053 (21 skills) repeat 0: running 48 episodes
+2026-12-05 21:32:06,991 INFO spent so far: $2.03 (350 episodes this run)
+2026-12-05 21:33:22,059 INFO batch ['nat_examine_02', 'nat_cool_03', 'nat_clean_04', 'para_cool_01', 'nat_heat_02']: base 0.917 -> new 0.896 | fixed 1 broken 2 | REJECT
+2026-12-05 21:33:22,060 INFO L3 bisect   R      ['nat_examine_02', 'nat_cool_03', 'nat_clean_04', 'para_cool_01', 'nat_heat_02']: repaired 1 regressed 2 -> REJECT
+2026-12-05 21:33:22,060 INFO library 6a19bf635e5f1493 (18 skills) repeat 0: running 48 episodes
+2026-12-05 21:34:04,191 INFO spent so far: $2.18 (400 episodes this run)
+2026-12-05 21:35:21,877 INFO batch ['nat_examine_02', 'nat_cool_03']: base 0.917 -> new 0.812 | fixed 0 broken 5 | REJECT
+2026-12-05 21:35:21,877 INFO L3 bisect   RL     ['nat_examine_02', 'nat_cool_03']: repaired 0 regressed 5 -> REJECT
+2026-12-05 21:35:21,878 INFO library 6d2654005f2dd9ae (17 skills) repeat 0: running 48 episodes
+2026-12-05 21:36:09,760 INFO spent so far: $2.32 (450 episodes this run)
+2026-12-05 21:37:27,948 INFO batch ['nat_examine_02']: base 0.917 -> new 0.812 | fixed 0 broken 5 | REJECT
+2026-12-05 21:37:27,948 INFO L3 bisect   RLL    ['nat_examine_02']: repaired 0 regressed 5 -> REJECT
+2026-12-05 21:37:27,948 INFO library b2dab5a1b17581f5 (17 skills) repeat 0: running 48 episodes
+2026-12-05 21:38:15,619 INFO spent so far: $2.47 (500 episodes this run)
+2026-12-05 21:39:26,433 INFO batch ['nat_cool_03']: base 0.917 -> new 0.917 | fixed 1 broken 1 | ADMIT
+2026-12-05 21:39:26,434 INFO L3 bisect   RLR    ['nat_cool_03']: repaired 1 regressed 1 -> ACCEPT
+2026-12-05 21:39:26,434 INFO library 22ba5f38465b6e5c (19 skills) repeat 0: running 48 episodes
+2026-12-05 21:40:22,233 INFO spent so far: $2.61 (550 episodes this run)
+2026-12-05 21:41:43,899 INFO batch ['nat_clean_04', 'para_cool_01', 'nat_heat_02']: base 0.917 -> new 0.854 | fixed 1 broken 4 | REJECT
+2026-12-05 21:41:43,900 INFO L3 bisect   RR     ['nat_clean_04', 'para_cool_01', 'nat_heat_02']: repaired 1 regressed 4 -> REJECT
+2026-12-05 21:41:43,900 INFO library f1d1564a5324538c (17 skills) repeat 0: running 48 episodes
+2026-12-05 21:42:39,287 INFO spent so far: $2.76 (600 episodes this run)
+2026-12-05 21:43:55,474 INFO batch ['nat_clean_04']: base 0.917 -> new 0.896 | fixed 1 broken 2 | REJECT
+2026-12-05 21:43:55,475 INFO L3 bisect   RRL    ['nat_clean_04']: repaired 1 regressed 2 -> REJECT
+2026-12-05 21:43:55,475 INFO library 84a5133945f2e9bd (18 skills) repeat 0: running 48 episodes
+2026-12-05 21:44:52,172 INFO spent so far: $2.90 (650 episodes this run)
+2026-12-05 21:45:53,545 INFO batch ['para_cool_01', 'nat_heat_02']: base 0.917 -> new 0.854 | fixed 1 broken 4 | REJECT
+2026-12-05 21:45:53,546 INFO L3 bisect   RRR    ['para_cool_01', 'nat_heat_02']: repaired 1 regressed 4 -> REJECT
+2026-12-05 21:45:53,546 INFO library 164b4e5e42c29233 (17 skills) repeat 0: running 48 episodes
+2026-12-05 21:46:54,020 INFO spent so far: $3.04 (700 episodes this run)
+2026-12-05 21:47:48,639 INFO batch ['para_cool_01']: base 0.917 -> new 0.875 | fixed 1 broken 3 | REJECT
+2026-12-05 21:47:48,640 INFO L3 bisect   RRRL   ['para_cool_01']: repaired 1 regressed 3 -> REJECT
+2026-12-05 21:47:48,640 INFO library 55f4e6db777ae9c4 (17 skills) repeat 0: running 48 episodes
+2026-12-05 21:48:45,236 INFO spent so far: $3.18 (750 episodes this run)
+2026-12-05 21:49:35,607 INFO batch ['nat_heat_02']: base 0.917 -> new 0.875 | fixed 1 broken 3 | REJECT
+2026-12-05 21:49:35,607 INFO L3 bisect   RRRR   ['nat_heat_02']: repaired 1 regressed 3 -> REJECT
+2026-12-05 21:49:35,608 INFO L3 batch 0: admitted ['nat_cool_03'], rejected ['nat_pick_two_04', 'nat_examine_03', 'nat_cool_02', 'nat_cool_04', 'nat_examine_02', 'nat_clean_04', 'para_cool_01', 'nat_heat_02'], 17 subsets tested, interaction=False
+2026-12-05 21:49:35,608 INFO library c20ad4fa28dcca11 (26 skills) repeat 0: running 48 episodes
+2026-12-05 21:50:40,681 INFO spent so far: $3.32 (800 episodes this run)
+2026-12-05 21:51:37,018 INFO batch ['ws_clean_01', 'og_cool_01', 'nat_examine_04', 'nat_pick_02', 'nat_pick_04', 'nat_pick_01', 'nat_clean_03', 'ws_heat_01', 'para_heat_01']: base 0.917 -> new 0.875 | fixed 1 broken 3 | REJECT
+2026-12-05 21:51:37,019 INFO L3 root     root   ['ws_clean_01', 'og_cool_01', 'nat_examine_04', 'nat_pick_02', 'nat_pick_04', 'nat_pick_01', 'nat_clean_03', 'ws_heat_01', 'para_heat_01']: repaired 1 regressed 3 -> REJECT
+2026-12-05 21:51:37,019 INFO library 6042feeadd041343 (21 skills) repeat 0: running 48 episodes
+2026-12-05 21:52:49,618 INFO spent so far: $3.48 (850 episodes this run)
+2026-12-05 21:53:48,335 INFO batch ['ws_clean_01', 'og_cool_01', 'nat_examine_04', 'nat_pick_02']: base 0.917 -> new 0.833 | fixed 0 broken 4 | REJECT
+2026-12-05 21:53:48,335 INFO L3 bisect   L      ['ws_clean_01', 'og_cool_01', 'nat_examine_04', 'nat_pick_02']: repaired 0 regressed 4 -> REJECT
+2026-12-05 21:53:48,336 INFO library 96493a315f7682ae (19 skills) repeat 0: running 48 episodes
+2026-12-05 21:55:06,833 INFO spent so far: $3.62 (900 episodes this run)
+2026-12-05 21:55:49,184 INFO batch ['ws_clean_01', 'og_cool_01']: base 0.917 -> new 0.833 | fixed 1 broken 5 | REJECT
+2026-12-05 21:55:49,185 INFO L3 bisect   LL     ['ws_clean_01', 'og_cool_01']: repaired 1 regressed 5 -> REJECT
+2026-12-05 21:55:49,185 INFO library db8347c9aa8d306f (18 skills) repeat 0: running 48 episodes
+2026-12-05 21:57:07,201 INFO spent so far: $3.77 (950 episodes this run)
+2026-12-05 21:57:39,063 INFO batch ['ws_clean_01']: base 0.917 -> new 0.854 | fixed 0 broken 3 | REJECT
+2026-12-05 21:57:39,063 INFO L3 bisect   LLL    ['ws_clean_01']: repaired 0 regressed 3 -> REJECT
+2026-12-05 21:57:39,063 INFO library 48d15f388e24e4c0 (18 skills) repeat 0: running 48 episodes
+2026-12-05 21:59:08,121 INFO spent so far: $3.92 (1000 episodes this run)
+2026-12-05 21:59:44,029 INFO batch ['og_cool_01']: base 0.917 -> new 0.854 | fixed 0 broken 3 | REJECT
+2026-12-05 21:59:44,030 INFO L3 bisect   LLR    ['og_cool_01']: repaired 0 regressed 3 -> REJECT
+2026-12-05 21:59:44,030 INFO library 5cb1338ac9ec0e5e (19 skills) repeat 0: running 48 episodes
+2026-12-05 22:01:13,798 INFO spent so far: $4.07 (1050 episodes this run)
+2026-12-05 22:01:43,853 INFO batch ['nat_examine_04', 'nat_pick_02']: base 0.917 -> new 0.833 | fixed 0 broken 4 | REJECT
+2026-12-05 22:01:43,853 INFO L3 bisect   LR     ['nat_examine_04', 'nat_pick_02']: repaired 0 regressed 4 -> REJECT
+2026-12-05 22:01:43,854 INFO library 636fade1435c66af (18 skills) repeat 0: running 48 episodes
+2026-12-05 22:03:19,338 INFO spent so far: $4.21 (1100 episodes this run)
+2026-12-05 22:03:41,585 INFO batch ['nat_examine_04']: base 0.917 -> new 0.854 | fixed 0 broken 3 | REJECT
+2026-12-05 22:03:41,586 INFO L3 bisect   LRL    ['nat_examine_04']: repaired 0 regressed 3 -> REJECT
+2026-12-05 22:03:41,586 INFO library 9864e5112c2779fd (18 skills) repeat 0: running 48 episodes
+2026-12-05 22:05:24,105 INFO spent so far: $4.35 (1150 episodes this run)
+2026-12-05 22:05:49,216 INFO batch ['nat_pick_02']: base 0.917 -> new 0.875 | fixed 1 broken 3 | REJECT
+2026-12-05 22:05:49,217 INFO L3 bisect   LRR    ['nat_pick_02']: repaired 1 regressed 3 -> REJECT
+2026-12-05 22:05:49,217 INFO library fba75e12c526cd7d (22 skills) repeat 0: running 48 episodes
+2026-12-05 22:07:41,252 INFO spent so far: $4.51 (1200 episodes this run)
+2026-12-05 22:07:41,662 INFO batch ['nat_pick_04', 'nat_pick_01', 'nat_clean_03', 'ws_heat_01', 'para_heat_01']: base 0.917 -> new 0.854 | fixed 1 broken 4 | REJECT
+2026-12-05 22:07:41,662 INFO L3 bisect   R      ['nat_pick_04', 'nat_pick_01', 'nat_clean_03', 'ws_heat_01', 'para_heat_01']: repaired 1 regressed 4 -> REJECT
+2026-12-05 22:07:41,662 INFO library 562933f64adc4ff6 (19 skills) repeat 0: running 48 episodes
+2026-12-05 22:09:37,536 INFO batch ['nat_pick_04', 'nat_pick_01']: base 0.917 -> new 0.896 | fixed 1 broken 2 | REJECT
+2026-12-05 22:09:37,537 INFO L3 bisect   RL     ['nat_pick_04', 'nat_pick_01']: repaired 1 regressed 2 -> REJECT
+2026-12-05 22:09:37,537 INFO library d60713c0e701480b (18 skills) repeat 0: running 48 episodes
+2026-12-05 22:09:50,120 INFO spent so far: $4.65 (1250 episodes this run)
+2026-12-05 22:11:46,520 INFO batch ['nat_pick_04']: base 0.917 -> new 0.854 | fixed 0 broken 3 | REJECT
+2026-12-05 22:11:46,521 INFO L3 bisect   RLL    ['nat_pick_04']: repaired 0 regressed 3 -> REJECT
+2026-12-05 22:11:46,521 INFO library c24b0a6553718b81 (18 skills) repeat 0: running 48 episodes
+2026-12-05 22:12:02,815 INFO spent so far: $4.79 (1300 episodes this run)
+2026-12-05 22:13:44,207 INFO batch ['nat_pick_01']: base 0.917 -> new 0.875 | fixed 0 broken 2 | REJECT
+2026-12-05 22:13:44,207 INFO L3 bisect   RLR    ['nat_pick_01']: repaired 0 regressed 2 -> REJECT
+2026-12-05 22:13:44,207 INFO library a5d0a63dfb2f7103 (20 skills) repeat 0: running 48 episodes
+2026-12-05 22:14:04,166 INFO spent so far: $4.94 (1350 episodes this run)
+2026-12-05 22:15:45,297 INFO batch ['nat_clean_03', 'ws_heat_01', 'para_heat_01']: base 0.917 -> new 0.833 | fixed 0 broken 4 | REJECT
+2026-12-05 22:15:45,297 INFO L3 bisect   RR     ['nat_clean_03', 'ws_heat_01', 'para_heat_01']: repaired 0 regressed 4 -> REJECT
+2026-12-05 22:15:45,297 INFO library 3330d5b200f8fa8f (18 skills) repeat 0: running 48 episodes
+2026-12-05 22:16:13,257 INFO spent so far: $5.08 (1400 episodes this run)
+2026-12-05 22:18:31,748 INFO batch ['nat_clean_03']: base 0.917 -> new 0.875 | fixed 0 broken 2 | REJECT
+2026-12-05 22:18:31,748 INFO L3 bisect   RRL    ['nat_clean_03']: repaired 0 regressed 2 -> REJECT
+2026-12-05 22:18:31,748 INFO library 249aaf370d0b9022 (19 skills) repeat 0: running 48 episodes
+2026-12-05 22:19:01,914 INFO spent so far: $5.23 (1450 episodes this run)
+2026-12-05 22:20:49,639 INFO batch ['ws_heat_01', 'para_heat_01']: base 0.917 -> new 0.896 | fixed 1 broken 2 | REJECT
+2026-12-05 22:20:49,639 INFO L3 bisect   RRR    ['ws_heat_01', 'para_heat_01']: repaired 1 regressed 2 -> REJECT
+2026-12-05 22:20:49,639 INFO library 7d2b8a418be99c1f (18 skills) repeat 0: running 48 episodes
+2026-12-05 22:21:30,143 INFO spent so far: $5.37 (1500 episodes this run)
+2026-12-05 22:22:59,645 INFO batch ['ws_heat_01']: base 0.917 -> new 0.896 | fixed 0 broken 1 | REJECT
+2026-12-05 22:22:59,645 INFO L3 bisect   RRRL   ['ws_heat_01']: repaired 0 regressed 1 -> REJECT
+2026-12-05 22:22:59,645 INFO library b46c51f85288f96d (18 skills) repeat 0: running 48 episodes
+2026-12-05 22:23:44,143 INFO spent so far: $5.51 (1550 episodes this run)
+2026-12-05 22:25:13,381 INFO batch ['para_heat_01']: base 0.917 -> new 0.917 | fixed 1 broken 1 | ADMIT
+2026-12-05 22:25:13,381 INFO L3 bisect   RRRR   ['para_heat_01']: repaired 1 regressed 1 -> ACCEPT
+2026-12-05 22:25:13,382 INFO L3 batch 1: admitted ['para_heat_01'], rejected ['ws_clean_01', 'og_cool_01', 'nat_examine_04', 'nat_pick_02', 'nat_pick_04', 'nat_pick_01', 'nat_clean_03', 'ws_heat_01'], 17 subsets tested, interaction=False
+# Layer 2 summary
+
+Noise threshold: **2** (spec: f = 4, k = max(1, ceil(f/2))) (A/A flips: [{'runs': [0, 1], 'success_to_fail': 3, 'fail_to_success': 1}], A/A success rates: [0.792, 0.75], floor 1)
+
+## Layer 2: whole batches
+
+| batch | size | base SR | new SR | Δ (95% CI) | fixed | broken | McNemar p | decision | admitted in the end |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 8 | 0.792 | 0.833 | +0.042 (-0.042, +0.125) | 3 | 1 | 0.625 | ADMIT | 8 |
+| 1 | 8 | 0.833 | 0.917 | +0.083 (+0.021, +0.167) | 4 | 0 | 0.125 | ADMIT | 8 |
+| 2 | 9 | 0.917 | 0.875 | -0.042 (-0.146, +0.062) | 2 | 4 | 0.688 | REJECT | 1 |
+| 3 | 9 | 0.917 | 0.875 | -0.042 (-0.125, +0.042) | 1 | 3 | 0.625 | REJECT | 1 |
+
+## Layer 3: bisection of rejected batches
+
+Path: L = left half, R = right half (LR = right half of the left half).
+
+| rejected batch | path | skills | library size | base SR | new SR | fixed | broken | decision |
+|---|---|---|---|---|---|---|---|---|
+| 2 | L | nat_pick_two_04, nat_examine_03, nat_cool_02, nat_cool_04 | 16 | 0.917 | 0.875 | 1 | 3 | REJECT |
+| 2 | LL | nat_pick_two_04, nat_examine_03 | 16 | 0.917 | 0.854 | 1 | 4 | REJECT |
+| 2 | LLL | nat_pick_two_04 | 16 | 0.917 | 0.854 | 0 | 3 | REJECT |
+| 2 | LLR | nat_examine_03 | 16 | 0.917 | 0.896 | 1 | 2 | REJECT |
+| 2 | LR | nat_cool_02, nat_cool_04 | 16 | 0.917 | 0.896 | 1 | 2 | REJECT |
+| 2 | LRL | nat_cool_02 | 16 | 0.917 | 0.833 | 0 | 4 | REJECT |
+| 2 | LRR | nat_cool_04 | 16 | 0.917 | 0.833 | 0 | 4 | REJECT |
+| 2 | R | nat_examine_02, nat_cool_03, nat_clean_04, para_cool_01, nat_heat_02 | 16 | 0.917 | 0.896 | 1 | 2 | REJECT |
+| 2 | RL | nat_examine_02, nat_cool_03 | 16 | 0.917 | 0.812 | 0 | 5 | REJECT |
+| 2 | RLL | nat_examine_02 | 16 | 0.917 | 0.812 | 0 | 5 | REJECT |
+| 2 | RLR | nat_cool_03 | 16 | 0.917 | 0.917 | 1 | 1 | ADMIT |
+| 2 | RR | nat_clean_04, para_cool_01, nat_heat_02 | 16 | 0.917 | 0.854 | 1 | 4 | REJECT |
+| 2 | RRL | nat_clean_04 | 16 | 0.917 | 0.896 | 1 | 2 | REJECT |
+| 2 | RRR | para_cool_01, nat_heat_02 | 16 | 0.917 | 0.854 | 1 | 4 | REJECT |
+| 2 | RRRL | para_cool_01 | 16 | 0.917 | 0.875 | 1 | 3 | REJECT |
+| 2 | RRRR | nat_heat_02 | 16 | 0.917 | 0.875 | 1 | 3 | REJECT |
+| 3 | L | ws_clean_01, og_cool_01, nat_examine_04, nat_pick_02 | 17 | 0.917 | 0.833 | 0 | 4 | REJECT |
+| 3 | LL | ws_clean_01, og_cool_01 | 17 | 0.917 | 0.833 | 1 | 5 | REJECT |
+| 3 | LLL | ws_clean_01 | 17 | 0.917 | 0.854 | 0 | 3 | REJECT |
+| 3 | LLR | og_cool_01 | 17 | 0.917 | 0.854 | 0 | 3 | REJECT |
+| 3 | LR | nat_examine_04, nat_pick_02 | 17 | 0.917 | 0.833 | 0 | 4 | REJECT |
+| 3 | LRL | nat_examine_04 | 17 | 0.917 | 0.854 | 0 | 3 | REJECT |
+| 3 | LRR | nat_pick_02 | 17 | 0.917 | 0.875 | 1 | 3 | REJECT |
+| 3 | R | nat_pick_04, nat_pick_01, nat_clean_03, ws_heat_01, para_heat_01 | 17 | 0.917 | 0.854 | 1 | 4 | REJECT |
+| 3 | RL | nat_pick_04, nat_pick_01 | 17 | 0.917 | 0.896 | 1 | 2 | REJECT |
+| 3 | RLL | nat_pick_04 | 17 | 0.917 | 0.854 | 0 | 3 | REJECT |
+| 3 | RLR | nat_pick_01 | 17 | 0.917 | 0.875 | 0 | 2 | REJECT |
+| 3 | RR | nat_clean_03, ws_heat_01, para_heat_01 | 17 | 0.917 | 0.833 | 0 | 4 | REJECT |
+| 3 | RRL | nat_clean_03 | 17 | 0.917 | 0.875 | 0 | 2 | REJECT |
+| 3 | RRR | ws_heat_01, para_heat_01 | 17 | 0.917 | 0.896 | 1 | 2 | REJECT |
+| 3 | RRRL | ws_heat_01 | 17 | 0.917 | 0.896 | 0 | 1 | REJECT |
+| 3 | RRRR | para_heat_01 | 17 | 0.917 | 0.917 | 1 | 1 | ADMIT |
+
+- batch 2: rescued ['nat_cool_03'], rejected ['nat_pick_two_04', 'nat_examine_03', 'nat_cool_02', 'nat_cool_04', 'nat_examine_02', 'nat_clean_04', 'para_cool_01', 'nat_heat_02']
+- batch 3: rescued ['para_heat_01'], rejected ['ws_clean_01', 'og_cool_01', 'nat_examine_04', 'nat_pick_02', 'nat_pick_04', 'nat_pick_01', 'nat_clean_03', 'ws_heat_01']
+
+## Layer 3 diagnostics (spec §7.3)
+
+Subsets tested includes the Layer 2 root test. Every test is against the same L_ref.
+
+| rejected batch | size | subsets tested | max depth | new episodes | culprits | interaction | admitted |
+|---|---|---|---|---|---|---|---|
+| 2 | 9 | 17 | 4 | 768 | nat_pick_two_04, nat_examine_03, nat_cool_02, nat_cool_04, nat_examine_02, nat_clean_04, para_cool_01, nat_heat_02 | no | nat_cool_03 |
+| 3 | 9 | 17 | 4 | 768 | ws_clean_01, og_cool_01, nat_examine_04, nat_pick_02, nat_pick_04, nat_pick_01, nat_clean_03, ws_heat_01 | no | para_heat_01 |
+
+## Result
+
+Harmful variants kept out: 3/6 (missed: ['og_examine_01', 'og_heat_01', 'ws_cool_01'])
+Non-harmful skills rejected as collateral: 13 ['nat_pick_two_04', 'nat_examine_03', 'nat_cool_02', 'nat_cool_04', 'nat_examine_02', 'nat_clean_04', 'para_cool_01', 'nat_heat_02', 'nat_examine_04', 'nat_pick_02', 'nat_pick_04', 'nat_pick_01', 'nat_clean_03']
+
+Final library size: 18. Layer 3 tests: 32. Episodes run this invocation: 1584.
+
+Per-type fixed/broken for each batch:
+- batch 0: clean +0/-1, cool +0/-0, examine +0/-0, heat +0/-0, pick +2/-0, pick_two +1/-0
+- batch 1: clean +0/-0, cool +0/-0, examine +0/-0, heat +1/-0, pick +0/-0, pick_two +3/-0
+- batch 2: clean +1/-0, cool +0/-0, examine +1/-0, heat +0/-1, pick +0/-0, pick_two +0/-3
+- batch 3: clean +0/-1, cool +0/-0, examine +0/-0, heat +0/-0, pick +0/-0, pick_two +1/-2
+

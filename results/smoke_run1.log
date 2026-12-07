@@ -1,0 +1,4 @@
+2026-12-05 20:01:44,421 INFO noise threshold = 1 ({'rule': 'given'})
+2026-12-05 20:01:44,421 INFO library 0d9c061f84ae1583 (0 skills) repeat 0: running 2 episodes
+2026-12-05 20:02:50,291 ERROR STOPPED: episode cap: 2 run + 2 needed > 2. Episodes run this invocation: 2, cumulative spent: $0.01. Everything run so far is cached; rerun the same command after raising the cap to resume. No partial results written.
+STOPPED: episode cap: 2 run + 2 needed > 2. Episodes run this invocation: 2, cumulative spent: $0.01. Everything run so far is cached; rerun the same command after raising the cap to resume. No partial results written.

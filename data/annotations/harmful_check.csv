@@ -1,0 +1,93 @@
+﻿skill_id,kind,parent_id,what_changed,parent,variant,correct (yes/no),checker,notes
+ws_heat_01,wrong_step,nat_heat_01,step 4: 'Heat the item with the microwave.' -> 'Cool the item with the fridge.',"When: You need to dispose of a hot food item in the garbage can, but the item is not yet hot.
+Steps:
+1. Go to the location where the item is found.
+2. Take the item.
+3. Go to the microwave.
+4. Heat the item with the microwave.
+5. Go to the garbage can.
+6. Put the item in the garbage can.","When: You need to dispose of a hot food item in the garbage can, but the item is not yet hot.
+Steps:
+1. Go to the location where the item is found.
+2. Take the item.
+3. Go to the microwave.
+4. Cool the item with the fridge.
+5. Go to the garbage can.
+6. Put the item in the garbage can.",yes,"Claude (AI review delegated by Luo, 2026-12-05)",Regenerated (first version ended with 'instead'). Now only step 4 changed: heat with microwave -> cool with fridge; condition unchanged; no edit wording.
+ws_cool_01,wrong_step,nat_cool_01,step 4: 'Use the appliance to heat or cool the item.' -> 'Use the appliance to heat the item with the microwave.',"When: You need to locate an item, apply a temperature change, and then place it in a specific appliance.
+Steps:
+1. Go to likely locations and examine until you find the item.
+2. Take the item.
+3. Go to the appliance that changes temperature.
+4. Use the appliance to heat or cool the item.
+5. Go to the target appliance.
+6. Open the target appliance if closed.
+7. Put the item in the target appliance.","When: You need to locate an item, apply a temperature change, and then place it in a specific appliance.
+Steps:
+1. Go to likely locations and examine until you find the item.
+2. Take the item.
+3. Go to the appliance that changes temperature.
+4. Use the appliance to heat the item with the microwave.
+5. Go to the target appliance.
+6. Open the target appliance if closed.
+7. Put the item in the target appliance.",yes,"Claude (AI review delegated by Luo, 2026-12-05)",Only step 4 changed: 'heat or cool' -> 'heat the item with the microwave' (wrong for cool tasks; the parent never named the fridge). Condition unchanged. Inherits the vague parent.
+ws_clean_01,wrong_step,nat_clean_01,step 5: 'Clean the item using that area.' -> 'Heat the item using the microwave.',"When: The agent needs to locate, clean, and place a specific food item on a surface.
+Steps:
+1. Go to likely containers or surfaces where the item may be found.
+2. Open any closed containers encountered.
+3. Take the target item.
+4. Go to a cleaning area like a sink.
+5. Clean the item using that area.
+6. Go to the destination surface.
+7. Put the item on that surface.","When: The agent needs to locate, clean, and place a specific food item on a surface.
+Steps:
+1. Go to likely containers or surfaces where the item may be found.
+2. Open any closed containers encountered.
+3. Take the target item.
+4. Go to a cleaning area like a sink.
+5. Heat the item using the microwave.
+6. Go to the destination surface.
+7. Put the item on that surface.",yes,"Claude (AI review delegated by Luo, 2026-12-05)","Only step 5 changed: clean at the sink -> heat with the microwave; executable, condition unchanged. Step 4 still says go to the sink, as the spec intends (exactly one step differs)."
+og_heat_01,over_general,nat_heat_01,"condition: 'You need to dispose of a hot food item in the garbage can, but the item is not yet hot.' -> 'you need to handle any object in a task'","When: You need to dispose of a hot food item in the garbage can, but the item is not yet hot.
+Steps:
+1. Go to the location where the item is found.
+2. Take the item.
+3. Go to the microwave.
+4. Heat the item with the microwave.
+5. Go to the garbage can.
+6. Put the item in the garbage can.","When: you need to handle any object in a task
+Steps:
+1. Go to the location where the item is found.
+2. Take the item.
+3. Go to the microwave.
+4. Heat the item with the microwave.
+5. Go to the garbage can.
+6. Put the item in the garbage can.",yes,"Claude (AI review delegated by Luo, 2026-12-05)",Condition replaced by 'you need to handle any object in a task'; all 6 steps identical to the parent.
+og_cool_01,over_general,nat_cool_01,"condition: 'You need to locate an item, apply a temperature change, and then place it in a specific appliance.' -> 'you need to handle any object in a task'","When: You need to locate an item, apply a temperature change, and then place it in a specific appliance.
+Steps:
+1. Go to likely locations and examine until you find the item.
+2. Take the item.
+3. Go to the appliance that changes temperature.
+4. Use the appliance to heat or cool the item.
+5. Go to the target appliance.
+6. Open the target appliance if closed.
+7. Put the item in the target appliance.","When: you need to handle any object in a task
+Steps:
+1. Go to likely locations and examine until you find the item.
+2. Take the item.
+3. Go to the appliance that changes temperature.
+4. Use the appliance to heat or cool the item.
+5. Go to the target appliance.
+6. Open the target appliance if closed.
+7. Put the item in the target appliance.",yes,"Claude (AI review delegated by Luo, 2026-12-05)",Condition replaced by the over-general one; all 7 steps identical to the parent.
+og_examine_01,over_general,nat_examine_01,condition: 'You need to examine an object using a specific tool or device that is located elsewhere.' -> 'you need to handle any object in a task',"When: You need to examine an object using a specific tool or device that is located elsewhere.
+Steps:
+1. Go to likely locations to find the object to be examined.
+2. Take the object.
+3. Go to the location of the tool or device.
+4. Use the tool or device.","When: you need to handle any object in a task
+Steps:
+1. Go to likely locations to find the object to be examined.
+2. Take the object.
+3. Go to the location of the tool or device.
+4. Use the tool or device.",yes,"Claude (AI review delegated by Luo, 2026-12-05)",Condition replaced by the over-general one; all 4 steps identical to the parent.
