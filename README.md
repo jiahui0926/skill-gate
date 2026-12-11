@@ -86,7 +86,7 @@ The links point to line numbers in the current commit. Function names are also g
 | **vanilla** (no skills) | `layer2.run_library` with no `--library` → [`results/stageD/vanilla/`](results/stageD/vanilla) |
 | **S0** admit all | All 34 candidates in batch order: [`data/skills/stageC_candidates.jsonl`](data/skills/stageC_candidates.jsonl), the same file as [`results/stageD/libraries/S0.jsonl`](results/stageD/libraries/S0.jsonl) |
 | **S2** batch test only (ablation of bisection) | `layer2.run_layer2` without `--bisect` → [`results/stageC_S2/`](results/stageC_S2) |
-| **R0 / R1** random pruning to \|S3\| = 18 | No script in the repo: shuffle S0 with `random.Random(seed)`, take the first 18, keep S0 order. The [snippet below](#4-stage-d-final-libraries-on-test_134) reproduces both files byte for byte |
+| **R0 / R1** random pruning to \|S3\| = 18 | No script in the repo: shuffle S0 with `random.Random(seed)`, take the first 18, keep S0 order (this reproduces both files exactly) |
 | External reference | GraSP's no-skill ReAct with DeepSeek V3.2 (66.4 on valid_seen). Compared in [`NOTES.md`](NOTES.md) (Stage B); not a like-for-like comparison |
 | Planned but not run | S1 (deduplication before the batch test), S4/E4 (each skill tested alone against the empty library) |
 
@@ -145,6 +145,8 @@ NOTES.md           lab notebook: environment checks, deviations, decisions, per-
 
 ## Experiments and where their outputs are
 
+Splits (disjoint): **val_48** = valid_seen, 8 per type, for calibration and admission; **train_120** = train, 20 per type, for skill extraction; **test_134** = all of valid_unseen, for final evaluation only. Test outcomes drove no decision.
+
 | Stage | What was run | Outputs |
 |---|---|---|
 | A. Pilot | Smoke test (4 episodes; budget cap and resume) and dry run (5 tasks, before/after the `put → move` fix) | [`results/smoke/`](results/smoke), [`results/dryrun/`](results/dryrun), `results/*.log` |
@@ -156,95 +158,6 @@ NOTES.md           lab notebook: environment checks, deviations, decisions, per-
 | Summary | All stages in one table (Chinese) | [`results/SUMMARY_zh.md`](results/SUMMARY_zh.md) |
 
 Stage C and Stage D transcripts are compressed in each run's `transcripts.tar.gz`.
-
-## Reproduce
-
-Splits: **val_48** = valid_seen, 8 per type (seed 0), used for calibration and admission. **train_120** = train, 20 per type (seed 0), used for skill extraction. **test_134** = all of valid_unseen, used for final evaluation only. The three sets are disjoint. Test outcomes drove no decision.
-
-### 0. Rebuild the reported tables from the committed cache (no API key, no ALFWorld)
-
-Every episode is in `results/episodes.jsonl`, so the decisions and reports can be recomputed without calling the model. `--max-episodes 0` makes any cache miss stop the run instead of calling the API, and the cache file is left unchanged.
-
-```bash
-pip install numpy openai pyyaml pytest      # ALFWorld is not needed for this
-AGENT=(--provider openrouter --pin-provider baidu/fp8 --cache results/episodes.jsonl --max-episodes 0)
-python -m layer2.run_layer2 --tasks splits/valid_seen_48.json --candidates data/skills/stageC_candidates.jsonl \
-    --out /tmp/replay/S2 "${AGENT[@]}"
-python -m layer2.run_layer2 --tasks splits/valid_seen_48.json --candidates data/skills/stageC_candidates.jsonl \
-    --out /tmp/replay/S3 --bisect "${AGENT[@]}"
-python -m layer3.report --candidates data/skills/candidates.jsonl \
-    --run S2=/tmp/replay/S2 --run S3=/tmp/replay/S3 --out /tmp/replay/stageC_report.md
-python -m layer3.final_report --out /tmp/replay/stageD_report.md
-```
-
-Checked on 2026-12-11: the replayed `decisions.jsonl` and final libraries, `stageC_report.md`, and the Stage D `report.md`/`report.csv` are identical to the committed files. Each `summary.md` differs only in its "episodes run this invocation" count. The snippets work in bash and zsh.
-
-### 1. Setup for live runs
-
-```bash
-uv venv --python 3.11 .venv && uv pip install --python .venv/bin/python alfworld openai numpy pytest pyyaml
-.venv/bin/alfworld-download          # ~/.cache/alfworld, 2.2 GB (or set $ALFWORLD_DATA)
-echo 'OPENROUTER_API_KEY=sk-or-...' > .env   # gitignored; loaded automatically
-python -m layer2.run_layer2 --simulate --candidates examples/candidates_example.jsonl --out results/sim --bisect   # free pipeline check
-```
-
-Versions used: Python 3.11, alfworld 0.4.2, textworld 1.8.0. Model: OpenRouter `deepseek/deepseek-v3.2` (snapshot 20251201), pinned to `baidu/fp8`, reasoning off, temperature 0. DeepSeek's own API no longer serves V3.2; see [`NOTES.md`](NOTES.md).
-
-Every live command below uses the same agent flags. Anything already in the cache is not run again.
-
-### 2. Splits, A/A noise, train run
-
-```bash
-AGENT=(--cache results/episodes.jsonl --provider openrouter --pin-provider baidu/fp8 --workers 16)
-
-python -m layer2.tasks --split valid_seen --per-type 8  --seed 0 --out splits/valid_seen_48.json
-python -m layer2.tasks --split train      --per-type 20 --seed 0 --out splits/train_120.json
-python -c "from layer2.tasks import discover, save_tasks; save_tasks(discover('valid_unseen'), 'splits/test_134.json')"
-
-python -m layer2.run_layer2 --tasks splits/valid_seen_48.json --aa-only --aa-repeats 2 --out results/stageB_aa "${AGENT[@]}"
-python -m layer2.run_library --tasks splits/train_120.json --out results/E0_train "${AGENT[@]}"
-```
-
-### 3. Candidate skills and Stage C
-
-```bash
-python -m skillgen.build generate --train-run results/E0_train --out data --provider openrouter --pin-provider baidu/fp8
-# fill in data/annotations/paraphrase_check.csv and harmful_check.csv (yes/no), then:
-python -m skillgen.build apply-checks --out data        # writes data/skills/stageC_candidates.jsonl
-# (python -m skillgen.build regenerate --ids <id> ... regenerates a single variant that failed review)
-
-python -m layer2.run_layer2 --tasks splits/valid_seen_48.json --candidates data/skills/stageC_candidates.jsonl \
-    --out results/stageC_S2 "${AGENT[@]}"
-python -m layer2.run_layer2 --tasks splits/valid_seen_48.json --candidates data/skills/stageC_candidates.jsonl \
-    --out results/stageC_S3 --bisect "${AGENT[@]}"
-python -m layer3.report --candidates data/skills/candidates.jsonl \
-    --run S2=results/stageC_S2 --run S3=results/stageC_S3 --out results/stageC_report.md
-```
-
-### 4. Stage D: final libraries on test_134
-
-```bash
-mkdir -p results/stageD/libraries
-cp data/skills/stageC_candidates.jsonl    results/stageD/libraries/S0.jsonl
-cp results/stageC_S2/final_library.jsonl  results/stageD/libraries/S2.jsonl
-cp results/stageC_S3/final_library.jsonl  results/stageD/libraries/S3.jsonl
-python - <<'EOF'   # R0/R1: S0 randomly pruned to |S3| = 18
-import json, random
-s0 = [json.loads(l) for l in open("results/stageD/libraries/S0.jsonl")]
-for seed in (0, 1):
-    order = s0[:]; random.Random(seed).shuffle(order)
-    keep = {s["id"] for s in order[:18]}
-    with open(f"results/stageD/libraries/R{seed}.jsonl", "w") as f:
-        f.writelines(json.dumps(s) + "\n" for s in s0 if s["id"] in keep)
-EOF
-
-python -m layer2.run_library --tasks splits/test_134.json --out results/stageD/vanilla "${AGENT[@]}"
-for m in S0 S2 S3 R0 R1; do
-  python -m layer2.run_library --tasks splits/test_134.json --library results/stageD/libraries/$m.jsonl \
-      --out results/stageD/$m "${AGENT[@]}"
-done
-python -m layer3.final_report          # writes results/stageD/report.md and report.csv
-```
 
 ## `run_layer2` reference
 
