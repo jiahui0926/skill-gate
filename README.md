@@ -159,22 +159,6 @@ Splits (disjoint): **val_48** = valid_seen, 8 per type, for calibration and admi
 
 Stage C and Stage D transcripts are compressed in each run's `transcripts.tar.gz`.
 
-## `run_layer2` reference
-
-**Input.** A JSONL file with one skill per line. `id`, `text` and `batch` are required:
-`{"id": "nat_heat_01", "text": "When: ... Steps: 1. ...", "batch": 0, "kind": "natural", "task_type": "heat"}`.
-`kind` and `task_type` are used only in the summaries (to see whether the harmful variants were caught); the gate never reads them. `data/skills/candidates.jsonl` is the richer generator output (keyed by `skill_id`, with parent and source-task fields); `stageC_candidates.jsonl` is the gate's input.
-
-**Main options.**
-- `--aa-repeats N` (default 2). `--noise-rule spec` (default) sets `k = max(1, ⌈f/2⌉)`, where `f` is the number of tasks that differ between A/A runs 0 and 1. `one-direction` keeps the earlier rule (the larger one-direction flip count). `--noise-threshold K` skips calibration and uses K.
-- `--bisect` turns on bisection. `--bisect-mode spec` (default) runs `screen_batch`. `sequential` runs the earlier `Bisector`, which tests the right half on top of the admitted left half and uses `--max-bisect-tests`. `--on-reject module:function` plugs in a different bisection step: it gets `(gate, library, batch, decision)` and returns the skills to admit.
-- `--per-type-max-broken N`: an optional guard that also rejects a batch if any single task type has more than N regressions. It was off in every reported run.
-- `--cache PATH`: share one episode cache across strategies. S2 and S3 share the A/A runs and every paired test they have in common.
-- `--budget-usd X` / `--max-episodes N`: stop before a library run that could exceed the cap (exit code 2, no partial results). Rerunning the same command resumes from the cache.
-- `--simulate`: use the fake agent instead of ALFWorld and the API.
-
-**Outputs in `--out`.** `summary.md` (per-batch table, harmful variants caught, per-type counts, bisection tables), `decisions.jsonl` (full batch-test detail per batch, including the ids of repaired and regressed tasks), `noise.json`, `final_library.jsonl`, `rejected.jsonl` (with `--bisect`) or `rejected_for_layer3.jsonl` (without), `layer3_trace.jsonl` (one line per bisection sub-test), `layer3_batches.jsonl` (one line per rejected batch), and `transcripts/` (every prompt and response).
-
 ## Caveats
 
 These are recorded in more detail in [`NOTES.md`](NOTES.md) (sections "Deviations from the spec" and per-stage notes).
